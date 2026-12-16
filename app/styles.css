@@ -1,0 +1,336 @@
+/* Firma de email · ROL DEPARTMENT — interfaz de la app generadora.
+   Importante: estos estilos son SOLO para la interfaz de esta web.
+   La firma en sí (dentro de #signature-preview) usa exclusivamente
+   los estilos en línea definidos en app.js, idénticos al HTML de referencia. */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-text: #000000;
+  --color-bg: #ffffff;
+  --color-border: #d9d9d9;
+  --color-muted: #666666;
+  --color-error: #c0392b;
+  --radius: 6px;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.header h1 {
+  font-size: 22px;
+  margin: 0 0 6px 0;
+}
+
+.subtitle {
+  margin: 0 0 24px 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  font-size: 16px;
+  font-family: Helvetica, Arial, sans-serif;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--color-text);
+}
+
+.field input:focus {
+  outline: 2px solid #000;
+  outline-offset: 1px;
+}
+
+.phone-input {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.phone-prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  background: #f2f2f2;
+  font-size: 14px;
+  color: var(--color-muted);
+  border-right: 1px solid var(--color-border);
+  user-select: none;
+}
+
+.phone-input input {
+  border: none;
+  border-radius: 0;
+  flex: 1;
+}
+
+.phone-input:focus-within {
+  outline: 2px solid #000;
+  outline-offset: 1px;
+}
+
+.field-hint {
+  margin: 6px 0 0 0;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.field-error {
+  margin: 6px 0 0 0;
+  font-size: 12px;
+  color: var(--color-error);
+  min-height: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.btn {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  border: 1px solid #000;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.btn-primary {
+  background: #000;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #222;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #000;
+}
+
+.btn-secondary:hover {
+  background: #f2f2f2;
+}
+
+.btn-link {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-muted);
+  text-decoration: underline;
+  padding: 12px 6px;
+}
+
+.toast {
+  margin: 14px 0 0 0;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.toast.success {
+  color: #1e7e34;
+}
+
+.toast.error {
+  color: var(--color-error);
+}
+
+.preview-title {
+  font-size: 13px;
+  font-weight: bold;
+  margin: 0 0 12px 0;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.preview-frame {
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  padding: 20px;
+  background: #fff;
+  min-height: 90px;
+}
+
+/* ===== Modal de instrucciones ===== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 12px;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  background: #fff;
+  border-radius: var(--radius);
+  max-width: 640px;
+  width: 100%;
+  padding: 0 0 20px 0;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  color: var(--color-text);
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 20px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 12px 10px;
+  font-size: 14px;
+  font-family: Helvetica, Arial, sans-serif;
+  cursor: pointer;
+  color: var(--color-muted);
+}
+
+.tab-btn.active {
+  color: #000;
+  border-bottom-color: #000;
+  font-weight: bold;
+}
+
+.tab-content {
+  padding: 16px 20px 0 20px;
+  overflow-y: auto;
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.steps li {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.steps li p {
+  margin: 0 0 8px 0;
+}
+
+.step-img {
+  display: block;
+  max-width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 90px;
+  background: #f2f2f2;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .header h1 {
+    font-size: 19px;
+  }
+}
