@@ -6,7 +6,7 @@
 // No toques esos valores. Lo único que cambia son los tres textos del
 // usuario: nombre, rol y teléfono.
 
-const LOGO_URL = "https://elguateque.es/public/rolmail/logorolmail.png";
+const LOGO_URL = "https://carlitoselmago.github.io/firma_roldepartment/logorolmail.png";
 
 const MAX_LENGTH = 60;
 
